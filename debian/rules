@@ -2,12 +2,13 @@
 
 %:
 	dh $@ --buildsystem=cmake
-
 override_dh_auto_configure:
-	mkdir -p debian/vendor/nlohmann_json/include
+	rm -rf debian/vendor/nlohmann_json/include debian/vendor/mcfile/include
+	mkdir -p debian/vendor/nlohmann_json/include debian/vendor/mcfile debian/vendor/leveldb
 	ln -sfn /usr/include/nlohmann debian/vendor/nlohmann_json/include/nlohmann
 	ln -sfn /usr/share/libminecraft-file/include debian/vendor/mcfile/include
 	for d in db table util port include; do \
+		rm -rf "debian/vendor/leveldb/$$d"; \
 		ln -sfn "/usr/share/leveldb-stdfs/$$d" "debian/vendor/leveldb/$$d"; \
 	done
 	dh_auto_configure -- \
