@@ -1,0 +1,36 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@ --buildsystem=cmake
+
+override_dh_auto_configure:
+	mkdir -p debian/vendor/nlohmann_json/include
+	ln -sfn /usr/include/nlohmann debian/vendor/nlohmann_json/include/nlohmann
+	ln -sfn /usr/share/libminecraft-file/include debian/vendor/mcfile/include
+	for d in db table util port; do \
+		ln -sfn "/usr/share/leveldb-stdfs/$$d" "debian/vendor/leveldb/$$d"; \
+	done
+	dh_auto_configure -- \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DBUILD_SHARED_LIBS=ON \
+		-DCMAKE_POSITION_INDEPENDENT_CODE=ON \
+		-DCMAKE_CXX_FLAGS="-UXXH_NAMESPACE" \
+		-DCPM_LOCAL_PACKAGES_ONLY=ON \
+		-DCMAKE_PROJECT_TOP_LEVEL_INCLUDES=$(CURDIR)/debian/vendor/sys_deps.cmake \
+		-DCPM_libminecraft-file_SOURCE=$(CURDIR)/debian/vendor/mcfile \
+		-DCPM_defer_SOURCE=/usr/share/libdefer \
+		-DCPM_leveldb_SOURCE=$(CURDIR)/debian/vendor/leveldb \
+		-DCPM_cxxopts_SOURCE=$(CURDIR)/debian/vendor/cxxopts \
+		-DCPM_nlohmann_json_SOURCE=$(CURDIR)/debian/vendor/nlohmann_json \
+		-DCPM_minizip_SOURCE=$(CURDIR)/debian/vendor/minizip \
+		-DCPM_pbar_SOURCE=$(CURDIR)/debian/vendor/pbar \
+		-DCPM_sparse_SOURCE=$(CURDIR)/debian/vendor/sparse
+
+override_dh_auto_build:
+	dh_auto_build -- je2be minizip
+
+override_dh_auto_test:
+	@echo "Skipping Git-LFS world conversion tests during package build"
+
+override_dh_auto_install:
+	@echo "Using debian/libje2be-core-dev.install for file installation"

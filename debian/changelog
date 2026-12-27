@@ -1,0 +1,18 @@
+je2be-core (1.0.0-3) noble; urgency=medium
+
+  * Build shared libraries libje2be.so and libminizip.so (libje2be-core0).
+
+ -- chrisalex82 <pro.chrisalex@gmail.com>  Sat, 26 Dec 2026 23:15:00 +0100
+
+je2be-core (1.0.0-2) noble; urgency=medium
+
+  * Create vendor include symlinks at configure time for sbuild compatibility.
+
+ -- chrisalex82 <pro.chrisalex@gmail.com>  Sat, 26 Dec 2026 22:25:00 +0100
+
+je2be-core (1.0.0-1) noble; urgency=medium
+
+  * initial thing
+
+ -- chrisalex82 <pro.chrisalex@gmail.com>  Sat, 26 Dec 2026 05:55:00 +0100
+

@@ -1,0 +1,49 @@
+Source: je2be-core
+Section: libs
+Priority: optional
+Maintainer: chrisalex82 <pro.chrisalex@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+               cmake,
+               pkg-config,
+               libdefer-dev,
+               libleveldb-stdfs-dev (>= 1.23.0+git),
+               libminecraft-file-dev,
+               nlohmann-json3-dev,
+               libcxxopts-dev,
+               zlib1g-dev,
+               libzstd-dev,
+               liblz4-dev,
+               libicu-dev,
+               libdeflate-dev,
+               libxxhash-dev
+Standards-Version: 4.6.2
+Homepage: https://github.com/kbinani/je2be-core
+Rules-Requires-Root: no
+
+Package: libje2be-core0
+Architecture: any
+Multi-Arch: same
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Core library of data converter for Minecraft Java/Bedrock/Xbox360/PS3
+ Shared runtime library by kbinani for bidirectional Minecraft world
+ conversion, used by mcview and je2be.
+
+Package: libje2be-core-dev
+Section: libdevel
+Architecture: any
+Multi-Arch: same
+Depends: libje2be-core0 (= ${binary:Version}),
+         ${misc:Depends},
+         libdefer-dev,
+         libleveldb-stdfs-dev (>= 1.23.0+git),
+         libminecraft-file-dev,
+         nlohmann-json3-dev,
+         zlib1g-dev,
+         libzstd-dev,
+         liblz4-dev,
+         libicu-dev,
+         libdeflate-dev,
+         libxxhash-dev
+Description: Core library of data converter for Minecraft Java/Bedrock (dev files)
+ Headers and source files by kbinani for bidirectional Minecraft world
+ conversion, used by mcview and je2be.

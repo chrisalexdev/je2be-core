@@ -1,0 +1,16 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: je2be-core
+Upstream-Contact: kbinani <kbinani.bt@gmail.com>
+Source: https://github.com/kbinani/je2be-core
+
+Files: *
+Copyright: 2020-2026 kbinani <kbinani.bt@gmail.com>
+License: GPL-3.0+
+
+Files: debian/*
+Copyright: 2026 chrisalex82 <pro.chrisalex@gmail.com>
+License: GPL-3.0+
+
+License: GPL-3.0+
+ On Debian systems, the full text of the GNU General Public License
+ version 3 can be found in `/usr/share/common-licenses/GPL-3'.
