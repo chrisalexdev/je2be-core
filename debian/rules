@@ -2,6 +2,7 @@
 
 %:
 	dh $@ --buildsystem=cmake
+
 override_dh_auto_configure:
 	rm -rf debian/vendor/nlohmann_json/include debian/vendor/mcfile/include
 	mkdir -p debian/vendor/nlohmann_json/include debian/vendor/mcfile debian/vendor/leveldb
@@ -12,12 +13,12 @@ override_dh_auto_configure:
 		ln -sfn "/usr/share/leveldb-stdfs/$$d" "debian/vendor/leveldb/$$d"; \
 	done
 	dh_auto_configure -- \
-        -DCMAKE_BUILD_TYPE=Release \
-        -DBUILD_SHARED_LIBS=ON \
+		-DCMAKE_BUILD_TYPE=Release \
+		-DBUILD_SHARED_LIBS=ON \
 		-DCMAKE_POSITION_INDEPENDENT_CODE=ON \
-		-DCMAKE_CXX_FLAGS="-UXXH_NAMESPACE -DkZlibRawCompression=leveldb::kZlibRawCompression" \
+		-DCMAKE_CXX_FLAGS="-UXXH_NAMESPACE -DkZlibRawCompression=(leveldb::CompressionType)4" \
 		-DCPM_LOCAL_PACKAGES_ONLY=ON \
-		-DCMAKE_PROJECT_TOP_LEVEL_INCLUDES=$(CURDIR)/debian/vendor/sys_deps.cmake \
+		-DCMAKE_TOOLCHAIN_FILE=$(CURDIR)/debian/vendor/sys_deps.cmake \
 		-DCPM_libminecraft-file_SOURCE=$(CURDIR)/debian/vendor/mcfile \
 		-DCPM_defer_SOURCE=/usr/share/libdefer \
 		-DCPM_leveldb_SOURCE=$(CURDIR)/debian/vendor/leveldb \
