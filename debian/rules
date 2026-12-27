@@ -7,7 +7,7 @@ override_dh_auto_configure:
 	mkdir -p debian/vendor/nlohmann_json/include
 	ln -sfn /usr/include/nlohmann debian/vendor/nlohmann_json/include/nlohmann
 	ln -sfn /usr/share/libminecraft-file/include debian/vendor/mcfile/include
-	for d in db table util port; do \
+	for d in db table util port include; do \
 		ln -sfn "/usr/share/leveldb-stdfs/$$d" "debian/vendor/leveldb/$$d"; \
 	done
 	dh_auto_configure -- \
