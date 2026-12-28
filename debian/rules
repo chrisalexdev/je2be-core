@@ -16,7 +16,7 @@ override_dh_auto_configure:
 		-DCMAKE_BUILD_TYPE=Release \
 		-DBUILD_SHARED_LIBS=ON \
 		-DCMAKE_POSITION_INDEPENDENT_CODE=ON \
-		-DCMAKE_CXX_FLAGS="-UXXH_NAMESPACE -DkZlibRawCompression=leveldb::CompressionType{4}" \
+		-DCMAKE_CXX_FLAGS="-UXXH_NAMESPACE -fpermissive -DkZlibRawCompression=4" \
 		-DCPM_LOCAL_PACKAGES_ONLY=ON \
 		-DCMAKE_TOOLCHAIN_FILE=$(CURDIR)/debian/vendor/sys_deps.cmake \
 		-DCPM_libminecraft-file_SOURCE=$(CURDIR)/debian/vendor/mcfile \
