@@ -2,4 +2,4 @@ include/* usr/include/
 src usr/share/je2be-core/
 include usr/share/je2be-core/
 CMakeLists.txt usr/share/je2be-core/
-
+obj-*/libje2be.a usr/lib/
