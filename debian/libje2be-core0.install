@@ -1,3 +1,1 @@
-obj-*/libje2be.so* usr/lib/
 obj-*/_deps/minizip-build/libminizip.so* usr/lib/
-
